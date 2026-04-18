@@ -4,6 +4,8 @@ An end-to-end **Time Series Analytics Dashboard** for cryptocurrencies, built us
 
 This project analyzes **Bitcoin (BTC)** and **Ethereum (ETH)** using historical market data and NLP-based news sentiment to generate actionable insights.
 
+For full developer and user documentation see: `docs/PROJECT_DOCUMENTATION.md`.
+
 ---
 
 ## 🚀 Features

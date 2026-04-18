@@ -2,7 +2,35 @@ import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+# Try preferred vaderSentiment first, fall back to NLTK's VADER if needed.
+try:
+    from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer as _VaderAnalyzer
+
+    def get_analyzer():
+        return _VaderAnalyzer()
+
+except ModuleNotFoundError:
+    try:
+        # NLTK's VADER (requires vader_lexicon to be downloaded)
+        from nltk.sentiment.vader import SentimentIntensityAnalyzer as _NltkVader
+        import nltk
+
+        def get_analyzer():
+            # Ensure the lexicon is present; download if missing.
+            try:
+                nltk.data.find("sentiment/vader_lexicon")
+            except LookupError:
+                nltk.download("vader_lexicon")
+            return _NltkVader()
+
+    except ModuleNotFoundError:
+        # Neither package is available; provide a clear error when analyzer is requested.
+        def get_analyzer():
+            raise ModuleNotFoundError(
+                "Neither 'vaderSentiment' nor NLTK VADER is available.\n"
+                "Install with: pip install vaderSentiment  OR pip install nltk and download 'vader_lexicon'"
+            )
+
 from data.newsfetcher import fetch_news
 
 
@@ -10,7 +38,12 @@ from data.newsfetcher import fetch_news
 # Utility
 # -------------------------------------------------
 def analyze_sentiment(headlines):
-    analyzer = SentimentIntensityAnalyzer()
+    """Return list of compound sentiment scores for each headline.
+
+    Uses the analyzer from get_analyzer(). If no analyzer is available this will
+    raise ModuleNotFoundError so callers (UI) can show a helpful message.
+    """
+    analyzer = get_analyzer()
     return [analyzer.polarity_scores(h)["compound"] for h in headlines]
 
 
@@ -29,7 +62,14 @@ def render():
         return
 
     # Sentiment scores
-    news_df["sentiment_score"] = analyze_sentiment(news_df["headline"])
+    try:
+        news_df["sentiment_score"] = analyze_sentiment(news_df["headline"])
+    except ModuleNotFoundError as e:
+        # Provide actionable guidance in the Streamlit UI and exit this view.
+        st.error("Sentiment analyzer is not available: " + str(e))
+        st.info("Quick fix: install vaderSentiment in your environment:\n`pip install vaderSentiment`\n"
+                "Or ensure NLTK + 'vader_lexicon' are installed and available.")
+        return
 
     # Sentiment labels
     news_df["sentiment"] = news_df["sentiment_score"].apply(

@@ -9,6 +9,13 @@ from prophet import Prophet
 
 from data.data_preprocessing import preprocess_data
 
+import sys
+import os
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from analytics.garch_model import fit_garch, forecast_volatility
+
 
 # -------------------------------------------------
 # Utility
@@ -130,6 +137,8 @@ def render():
         ax.legend()
         st.pyplot(fig)
 
+
+
     # =================================================
     # Chart 20: Prophet Forecast
     # =================================================
@@ -205,6 +214,34 @@ def render():
         )
         ax.set_title("Ethereum Forecast Confidence Interval")
         ax.legend()
+        st.pyplot(fig)
+    
+    # =================================================
+    # GARCH Volatility Forecast (NEW)
+    # =================================================
+    st.subheader("Volatility Forecast (Next 30 Days - GARCH)")
+
+    btc_returns = btc["Returns"].dropna()
+    eth_returns = eth["Returns"].dropna()
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        btc_model = fit_garch(btc_returns)
+        btc_forecast = forecast_volatility(btc_model)
+
+        fig, ax = plt.subplots()
+        ax.plot(btc_forecast)
+        ax.set_title("Bitcoin Volatility Forecast")
+        st.pyplot(fig)
+
+    with col2:
+        eth_model = fit_garch(eth_returns)
+        eth_forecast = forecast_volatility(eth_model)
+
+        fig, ax = plt.subplots()
+        ax.plot(eth_forecast)
+        ax.set_title("Ethereum Volatility Forecast")
         st.pyplot(fig)
 
        # =========================================================
