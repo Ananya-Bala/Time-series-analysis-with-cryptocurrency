@@ -1,27 +1,27 @@
-streamlit==1.31.1
+# Core
+streamlit>=1.32.0
+pandas>=2.0.0
+numpy>=1.24.0
+python-dateutil>=2.8.2
 
-# Core data handling
-pandas==2.1.4
-numpy==1.26.3
+# Visualisation
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.18.0
 
-# Visualization
-matplotlib==3.8.2
-seaborn==0.13.1
-plotly==5.18.0
+# Data ingestion
+yfinance>=0.2.36
+feedparser>=6.0.10
 
-# Data fetching
-yfinance==0.2.36
-requests==2.31.0
-feedparser==6.0.11
+# Time-series & forecasting
+statsmodels>=0.14.0
+prophet>=1.1.5          # Facebook / Meta Prophet
+scikit-learn>=1.3.0
+arch>=5.3.1             # GARCH models  ← was missing
 
-# Time series & forecasting
-statsmodels==0.14.1
-prophet==1.1.5
-scikit-learn==1.3.2
+# NLP / sentiment
+nltk>=3.8.1
+vaderSentiment>=3.3.2
 
-# NLP Sentiment Analysis
-nltk==3.8.1
-vaderSentiment==3.3.2
-
-# Utilities
-python-dateutil==2.8.2
+# Auth / DB (stdlib sqlite3 is used; no extra package needed)
+# bcrypt optional upgrade for passwords — currently uses hashlib SHA-256
