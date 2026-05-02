@@ -8,6 +8,11 @@ body {
     font-family: "Segoe UI", sans-serif;
 }
 
+/* Base font sizing for readability */
+html, body {
+   font-size: 16px;
+}
+
 /* =========================================
    CENTER ONLY PAGE TITLE (st.title)
    ========================================= */
@@ -17,6 +22,12 @@ h1 {
     text-align: center !important;
     color: #f7931a;
     margin-bottom: 1.2rem;
+}
+
+/* Slightly larger page title for emphasis */
+h1 {
+   font-size: 44px;
+   line-height: 1.05;
 }
 
 /* IMPORTANT:
@@ -32,16 +43,43 @@ section[data-testid="stSidebar"] {
 }
 
 /* =========================================
-   AUTH PAGE (LOGIN / SIGNUP)
+   AUTH / CARD CONTAINER (tabs-based panels)
+   Expanded so dashboard cards (e.g. Prophet Forecast) have ample width
    ========================================= */
 
 div[data-testid="stTabs"] {
-    max-width: 420px;
-    margin: 4rem auto;
-    padding: 2rem;
-    background-color: #161b22;
-    border-radius: 14px;
-    border: 1px solid #30363d;
+   /* increase for dashboards; responsive override below */
+   max-width: 1100px;
+   margin: 3.5rem auto;
+   padding: 1.5rem 1.25rem;
+   background-color: #161b22;
+   border-radius: 14px;
+   border: 1px solid #30363d;
+   box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+/* Keep the tabs/card responsive on small screens */
+@media (max-width: 900px) {
+   div[data-testid="stTabs"] {
+      max-width: calc(100% - 2rem) !important;
+      margin: 1.5rem auto !important;
+      padding: 1rem !important;
+      border-radius: 10px !important;
+   }
+   .block-container, div.block-container {
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+   }
+}
+
+/* Make the main Streamlit block container wider and centered
+   so content (charts, KPI rows) has more horizontal room. */
+.block-container, div.block-container, div[data-testid="stAppViewContainer"] > div:first-child {
+   max-width: 1200px !important;
+   margin: 0 auto !important;
+   padding-top: 1.5rem !important;
+   padding-left: 1rem !important;
+   padding-right: 1rem !important;
 }
 
 /* =========================================
@@ -62,4 +100,30 @@ div[data-testid="stTabs"] {
 
 footer {
     visibility: hidden;
+}
+
+/* ==================================================
+   Streamlit metric value fix
+   Prevent ellipsis/truncation of metric values in narrow containers
+   ================================================== */
+div[data-testid="metric-container"],
+div[data-testid="stMetricValue"],
+.stMetric, .stMetricValue {
+   white-space: normal !important;
+   overflow: visible !important;
+   text-overflow: clip !important;
+}
+
+/* Increase metric value sizes so they show clearly */
+div[data-testid="stMetricValue"] span,
+.stMetricValue {
+   font-size: 1.6rem !important;
+   font-weight: 700 !important;
+}
+
+/* Improve subtitle/caption readability under metrics */
+div[data-testid="metric-container"] .stCaption,
+div[data-testid="stMetricValue"] + .stCaption {
+   font-size: 0.9rem !important;
+   color: #cbd5dd !important;
 }

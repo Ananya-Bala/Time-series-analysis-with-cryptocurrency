@@ -122,15 +122,15 @@ def render():
 
     with k1:
         st.markdown("### 🟦 Bitcoin")
-        st.metric("ROI (%)", f"{btc_kpi[0]:.2f}")
-        st.metric("Volatility (%)", f"{btc_kpi[1]:.2f}")
-        st.metric("Max Drawdown (%)", f"{btc_kpi[2]:.2f}")
+        st.markdown(f"**ROI (%)**\n\n{btc_kpi[0]:.2f}")
+        st.markdown(f"**Volatility (%)**\n\n{btc_kpi[1]:.2f}")
+        st.markdown(f"**Max Drawdown (%)**\n\n{btc_kpi[2]:.2f}")
 
     with k2:
         st.markdown("### 🟧 Ethereum")
-        st.metric("ROI (%)", f"{eth_kpi[0]:.2f}")
-        st.metric("Volatility (%)", f"{eth_kpi[1]:.2f}")
-        st.metric("Max Drawdown (%)", f"{eth_kpi[2]:.2f}")
+        st.markdown(f"**ROI (%)**\n\n{eth_kpi[0]:.2f}")
+        st.markdown(f"**Volatility (%)**\n\n{eth_kpi[1]:.2f}")
+        st.markdown(f"**Max Drawdown (%)**\n\n{eth_kpi[2]:.2f}")
 
     # =================================================
     # 29: Correlation Matrix

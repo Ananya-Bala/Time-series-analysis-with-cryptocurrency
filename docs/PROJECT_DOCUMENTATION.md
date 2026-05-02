@@ -193,16 +193,3 @@ If you'd like to contribute:
 
 ---
 
-## 12. License
-
-See `LICENSE` at the repo root for license terms.
-
-
----
-
-If you'd like, I can also:
-- Break this doc into multiple pages (e.g., `docs/setup.md`, `docs/architecture.md`, `docs/development.md`).
-- Add a small `CONTRIBUTING.md` and a `docs/` sidebar for easier navigation.
-- Add unit tests and CI config.
-
-Tell me which follow-ups you prefer and I will implement them next.

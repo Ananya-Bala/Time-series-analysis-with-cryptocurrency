@@ -21,7 +21,8 @@ from analytics import (
     volatility,
     forecasting,
     insights,
-    sentiment_analysis
+    sentiment_analysis,
+    prophet_report,
 )
 
 # =========================
@@ -71,7 +72,8 @@ def dashboard():
             "Volatility Analysis",
             "Forecasting",
             "Insights",
-            "Sentiment Analysis"
+            "Sentiment Analysis",
+            "📈 Prophet Forecast & Reports",
         ]
     )
 
@@ -92,6 +94,9 @@ def dashboard():
 
     elif page == "Sentiment Analysis":
         sentiment_analysis.render()
+
+    elif page == "📈 Prophet Forecast & Reports":
+        prophet_report.render()
 
 
 # =========================
